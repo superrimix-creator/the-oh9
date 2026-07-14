@@ -1,0 +1,80 @@
+.about {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  min-height: 760px;
+  padding: 9rem var(--page-gutter) 7.5rem;
+  background: var(--warm-white);
+  color: var(--ink);
+}
+
+.label {
+  grid-column: 1 / 4;
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  padding-top: 0.65rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+}
+
+.label p {
+  margin: 0;
+}
+
+.label span {
+  color: var(--gray);
+}
+
+.statement {
+  grid-column: 5 / -1;
+}
+
+.statement h2 {
+  max-width: 10.5em;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(3.5rem, 6.35vw, 6.4rem);
+  font-weight: 400;
+  letter-spacing: -0.065em;
+  line-height: 0.92;
+}
+
+.description {
+  max-width: 38rem;
+  margin: 4rem 0 5.5rem;
+  color: #3f3f40;
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.65;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap);
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.services div {
+  padding-top: 1rem;
+}
+
+.services dt {
+  margin-bottom: 2.6rem;
+  color: var(--gray);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+}
+
+.services dd {
+  max-width: 11rem;
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+}
+

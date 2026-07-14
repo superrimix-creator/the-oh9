@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "THE OH9",
-  description: "THE OH9 official website renewal project.",
+  title: "THE OH9 | Oh Hyeongyu Management",
+  description:
+    "THE OH9 is the official management brand dedicated to professional footballer Oh Hyeongyu.",
 };
 
 export default function RootLayout({
@@ -17,4 +18,3 @@ export default function RootLayout({
     </html>
   );
 }
-

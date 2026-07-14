@@ -1,0 +1,44 @@
+import styles from "./About.module.css";
+
+const services = [
+  ["01", "PLAYER MANAGEMENT"],
+  ["02", "BRAND DIRECTION"],
+  ["03", "PARTNERSHIPS & MEDIA"],
+];
+
+export function About() {
+  return (
+    <section className={styles.about} id="about" aria-labelledby="about-title">
+      <div className={styles.label}>
+        <span>01</span>
+        <p>ABOUT THE OH9</p>
+      </div>
+
+      <div className={styles.statement}>
+        <h2 id="about-title">
+          ONE PLAYER.
+          <br />
+          ONE DIRECTION.
+          <br />
+          BUILT WITH INTENTION.
+        </h2>
+        <p className={styles.description}>
+          THE OH9 is an independent management brand dedicated to the career,
+          image and long-term direction of professional footballer Oh Hyeongyu.
+          Every decision is made with one player, one vision and one standard in
+          mind.
+        </p>
+
+        <dl className={styles.services}>
+          {services.map(([number, service]) => (
+            <div key={number}>
+              <dt>{number}</dt>
+              <dd>{service}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
