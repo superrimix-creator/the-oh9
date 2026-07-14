@@ -74,10 +74,19 @@
 }
 
 .club {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
   font-family: var(--font-serif);
   font-size: clamp(1.65rem, 2.35vw, 2.45rem);
   font-weight: 300;
   letter-spacing: -0.045em;
+}
+
+.flag {
+  width: 1.55rem;
+  height: auto;
+  flex: 0 0 auto;
 }
 
 .timeline .current {
