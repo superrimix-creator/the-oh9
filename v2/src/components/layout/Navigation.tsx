@@ -3,7 +3,6 @@ import styles from "./Navigation.module.css";
 
 const navigation = [
   { label: "ABOUT", href: "#about" },
-  { label: "OH HYEONGYU", href: "#athlete" },
   { label: "CAREER", href: "#career" },
   { label: "GALLERY", href: "#gallery" },
   { label: "STORIES", href: "#stories" },
