@@ -28,12 +28,18 @@ export function About() {
           Every decision is made with one player, one vision and one standard in
           mind.
         </p>
+        <p className={styles.meta}>ESTABLISHED 2026 · SEOUL / ISTANBUL</p>
 
         <dl className={styles.services}>
           {services.map(([number, service]) => (
             <div key={number}>
               <dt>{number}</dt>
-              <dd>{service}</dd>
+              <dd>
+                <span>{service}</span>
+                <span className={styles.arrow} aria-hidden="true">
+                  →
+                </span>
+              </dd>
             </div>
           ))}
         </dl>
@@ -41,4 +47,3 @@ export function About() {
     </section>
   );
 }
-

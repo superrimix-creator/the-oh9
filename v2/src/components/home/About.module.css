@@ -14,6 +14,7 @@
   gap: 1.25rem;
   align-items: flex-start;
   padding-top: 0.65rem;
+  padding-left: 2.5rem;
   font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.17em;
@@ -29,6 +30,7 @@
 
 .statement {
   grid-column: 5 / -1;
+  padding-top: 3.125rem;
 }
 
 .statement h2 {
@@ -36,17 +38,25 @@
   margin: 0;
   font-family: var(--font-serif);
   font-size: clamp(3.5rem, 6.35vw, 6.4rem);
-  font-weight: 400;
+  font-weight: 300;
   letter-spacing: -0.065em;
   line-height: 0.92;
 }
 
 .description {
-  max-width: 38rem;
-  margin: 4rem 0 5.5rem;
+  max-width: 32.25rem;
+  margin: 4rem 0 1.5rem;
   color: #3f3f40;
   font-size: clamp(1rem, 1.35vw, 1.25rem);
   line-height: 1.65;
+}
+
+.meta {
+  margin: 0 0 5.5rem;
+  color: var(--gray);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
 }
 
 .services {
@@ -55,7 +65,7 @@
   gap: var(--grid-gap);
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid #c8c8c3;
 }
 
 .services div {
@@ -63,13 +73,19 @@
 }
 
 .services dt {
-  margin-bottom: 2.6rem;
-  color: var(--gray);
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
+  margin-bottom: 2.35rem;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
 .services dd {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
   max-width: 11rem;
   margin: 0;
   font-size: 0.7rem;
@@ -78,3 +94,19 @@
   line-height: 1.4;
 }
 
+.arrow {
+  flex: 0 0 auto;
+  font-size: 0.9rem;
+  transform: translateX(0);
+  transition: transform 180ms ease;
+}
+
+.services div:hover .arrow {
+  transform: translateX(0.32rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
+}
