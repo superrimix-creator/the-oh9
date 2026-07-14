@@ -6,7 +6,7 @@ const navigation = [
   { label: "OH HYEONGYU", href: "#athlete" },
   { label: "CAREER", href: "#career" },
   { label: "GALLERY", href: "#gallery" },
-  { label: "CONTENT", href: "#content" },
+  { label: "STORIES", href: "#stories" },
   { label: "CONTACT", href: "#contact" },
 ];
 
@@ -29,4 +29,3 @@ export function Navigation() {
     </header>
   );
 }
-

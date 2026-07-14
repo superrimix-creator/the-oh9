@@ -25,11 +25,9 @@ export function Hero() {
 
         <div className={styles.meta} aria-label="선수 정보">
           <span>BEŞIKTAŞ JK</span>
-          <span>NO. 9</span>
           <a href="#about">DISCOVER ↓</a>
         </div>
       </div>
     </section>
   );
 }
-
