@@ -27,6 +27,11 @@ const career = [
     club: "SUWON SAMSUNG BLUEWINGS",
     place: "SUWON · KOREA",
   },
+  {
+    years: "2022 — PRESENT",
+    club: "REPUBLIC OF KOREA",
+    place: "NATIONAL TEAM · KOREA",
+  },
 ];
 
 export function Career() {
@@ -39,13 +44,10 @@ export function Career() {
       <div className={styles.intro}>
         <p className={styles.label}>
           <span>03</span>
-          CAREER
+          2019 — PRESENT
         </p>
         <div className={styles.titleBlock}>
-          <h2 id="career-title">A CAREER IN CONTINUOUS MOTION.</h2>
-          <p>
-            From Suwon to Europe, each chapter marks a deliberate step forward.
-          </p>
+          <h2 id="career-title">CAREER</h2>
         </div>
       </div>
 
@@ -61,13 +63,6 @@ export function Career() {
           </li>
         ))}
       </ol>
-
-      <div className={styles.international}>
-        <span>INTERNATIONAL</span>
-        <strong>REPUBLIC OF KOREA</strong>
-        <span>2022 — PRESENT</span>
-      </div>
     </section>
   );
 }
-
