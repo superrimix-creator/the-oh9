@@ -1,8 +1,8 @@
 .career {
   min-height: 980px;
   padding: 9rem var(--page-gutter) 10rem;
-  background: var(--warm-white);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
 }
 
 .intro {
@@ -24,7 +24,7 @@
 }
 
 .label span {
-  color: var(--gray);
+  color: #8a8a8c;
 }
 
 .titleBlock {
@@ -44,7 +44,7 @@
 .timeline {
   margin: 0;
   padding: 0;
-  border-top: 1px solid #c8c8c3;
+  border-top: 1px solid rgba(255, 255, 255, 0.26);
   list-style: none;
 }
 
@@ -54,11 +54,11 @@
   gap: var(--grid-gap);
   align-items: baseline;
   padding: 1.65rem 0;
-  border-bottom: 1px solid #c8c8c3;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.26);
 }
 
 .timeline li {
-  color: #5d5d5f;
+  color: #a6a6a6;
 }
 
 .years,
@@ -92,8 +92,8 @@
 .timeline .current {
   align-items: end;
   padding: 3.25rem 0;
-  color: var(--ink);
-  border-bottom-color: var(--ink);
+  color: var(--white);
+  border-bottom-color: rgba(255, 255, 255, 0.72);
 }
 
 .current .club {
