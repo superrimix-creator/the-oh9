@@ -1,0 +1,108 @@
+.page {
+  min-height: 100svh;
+  padding: 0 var(--page-gutter) 9rem;
+  background: var(--warm-white);
+  color: var(--ink);
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 2rem 0;
+  border-bottom: 1px solid #c4c4bf;
+}
+
+.topbar a {
+  color: inherit;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+}
+
+.topbar a:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-serif);
+  letter-spacing: 0.16em;
+  line-height: 0.8;
+}
+
+.topbar a:first-child span {
+  font-size: 0.4rem;
+}
+
+.topbar a:first-child strong {
+  font-size: 1.7rem;
+  font-weight: 400;
+  letter-spacing: -0.07em;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  align-items: end;
+  padding: 8rem 0 6rem;
+}
+
+.intro > p:first-child {
+  grid-column: 1 / 4;
+  align-self: start;
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding-top: 0.7rem;
+  color: var(--gray);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+}
+
+.intro > p:first-child span {
+  color: var(--ink);
+}
+
+.intro h1 {
+  grid-column: 5 / 10;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(5rem, 10vw, 10rem);
+  font-weight: 300;
+  letter-spacing: -0.07em;
+  line-height: 0.8;
+}
+
+.description {
+  grid-column: 10 / -1;
+  margin: 0;
+  color: #555557;
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding-bottom: 6rem;
+  }
+
+  .intro {
+    display: block;
+    padding: 5.5rem 0 4rem;
+  }
+
+  .intro > p:first-child {
+    margin-bottom: 3rem;
+  }
+
+  .intro h1 {
+    font-size: clamp(4rem, 20vw, 6rem);
+  }
+
+  .description {
+    max-width: 22rem;
+    margin-top: 2rem;
+  }
+}
+
