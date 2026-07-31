@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { homepagePhotos } from "@/data/photos";
 import type { Photo } from "@/types/content";
-import { PhotoCard } from "@/components/photos/PhotoCard";
+import { PhotosCarousel } from "./PhotosCarousel";
 import styles from "./Photos.module.css";
 
 type PhotosProps = {
@@ -10,9 +10,7 @@ type PhotosProps = {
 
 export function Photos({ photos = homepagePhotos }: PhotosProps) {
   const visiblePhotos = photos.slice(0, 8);
-  const [featured, ...rest] = visiblePhotos;
-
-  if (!featured) return null;
+  if (!visiblePhotos.length) return null;
 
   return (
     <section className={styles.photos} id="photos" aria-labelledby="photos-title">
@@ -28,14 +26,7 @@ export function Photos({ photos = homepagePhotos }: PhotosProps) {
         </p>
       </header>
 
-      <div className={styles.grid}>
-        <div className={styles.featured}>
-          <PhotoCard photo={featured} featured />
-        </div>
-        {rest.map((photo) => (
-          <PhotoCard photo={photo} key={photo.id} />
-        ))}
-      </div>
+      <PhotosCarousel photos={visiblePhotos} />
 
       <Link className={styles.viewAll} href="/photos">
         VIEW ALL PHOTOS
@@ -44,4 +35,3 @@ export function Photos({ photos = homepagePhotos }: PhotosProps) {
     </section>
   );
 }
-
