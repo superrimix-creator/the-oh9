@@ -9,6 +9,7 @@
 .image {
   object-fit: cover;
   object-position: 57% 42%;
+  animation: heroScale 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .shade {
@@ -34,6 +35,88 @@
   grid-column: 1 / 9;
   align-self: end;
   padding-bottom: 10vh;
+  animation: heroCopy 900ms 180ms both;
+}
+
+@keyframes heroScale {
+  from {
+    transform: scale(1.035);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroCopy {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1199px) {
+  .image {
+    object-position: 62% 42%;
+  }
+
+  .intro {
+    grid-column: 1 / 11;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero,
+  .content {
+    min-height: 100svh;
+  }
+
+  .image {
+    object-position: 64% center;
+  }
+
+  .shade {
+    background:
+      linear-gradient(0deg, rgba(15, 15, 16, 0.8) 0%, rgba(15, 15, 16, 0.08) 72%),
+      linear-gradient(90deg, rgba(15, 15, 16, 0.42), transparent 75%);
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-top: 7rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .intro {
+    padding-bottom: 9vh;
+  }
+
+  .eyebrow {
+    font-size: 0.55rem;
+    line-height: 1.5;
+  }
+
+  .intro h1 {
+    font-size: clamp(3.6rem, 19vw, 6.25rem);
+    line-height: 0.76;
+  }
+
+  .meta {
+    grid-template-columns: 1fr auto;
+    font-size: 0.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .intro {
+    animation: none;
+  }
 }
 
 .eyebrow {

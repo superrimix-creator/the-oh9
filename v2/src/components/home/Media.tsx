@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { mediaItems as defaultMediaItems } from "@/data/media";
 import type { MediaItem } from "@/types/content";
+import { SectionTitle } from "@/components/layout/SectionTitle";
 import styles from "./Media.module.css";
 
 type MediaProps = {
@@ -16,10 +17,9 @@ export function Media({ items = defaultMediaItems }: MediaProps) {
   return (
     <section className={styles.media} id="media" aria-labelledby="media-title">
       <header className={styles.header}>
-        <p className={styles.label}>
-          <span>05</span>
+        <SectionTitle className={styles.label} number="05" muted>
           SELECTED MEDIA
-        </p>
+        </SectionTitle>
         <h2 id="media-title">MEDIA</h2>
       </header>
 

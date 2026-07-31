@@ -1,4 +1,5 @@
 import styles from "./About.module.css";
+import { SectionTitle } from "@/components/layout/SectionTitle";
 
 const services = [
   ["01", "PLAYER MANAGEMENT"],
@@ -9,10 +10,9 @@ const services = [
 export function About() {
   return (
     <section className={styles.about} id="about" aria-labelledby="about-title">
-      <div className={styles.label}>
-        <span>01</span>
-        <p>ABOUT THE OH9</p>
-      </div>
+      <SectionTitle className={styles.label} number="01">
+        ABOUT THE OH9
+      </SectionTitle>
 
       <div className={styles.statement}>
         <h2 id="about-title">

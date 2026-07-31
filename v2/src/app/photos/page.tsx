@@ -5,13 +5,16 @@ import { photos } from "@/data/photos";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Photos — THE OH9",
+  title: "Photos",
   description: "The official THE OH9 photo archive.",
+  alternates: {
+    canonical: "/photos",
+  },
 };
 
 export default function PhotosPage() {
   return (
-    <main className={styles.page}>
+    <main className={styles.page} id="main-content">
       <header className={styles.topbar}>
         <Link href="/" aria-label="THE OH9 홈">
           <span>THE</span>
@@ -34,4 +37,3 @@ export default function PhotosPage() {
     </main>
   );
 }
-

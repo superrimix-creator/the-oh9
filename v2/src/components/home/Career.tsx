@@ -1,4 +1,5 @@
 import styles from "./Career.module.css";
+import { SectionTitle } from "@/components/layout/SectionTitle";
 
 const career = [
   {
@@ -65,10 +66,9 @@ export function Career() {
       aria-labelledby="career-title"
     >
       <div className={styles.intro}>
-        <p className={styles.label}>
-          <span>03</span>
+        <SectionTitle className={styles.label} number="03" muted>
           CAREER
-        </p>
+        </SectionTitle>
         <div className={styles.titleBlock}>
           <h2 id="career-title">CAREER</h2>
         </div>
