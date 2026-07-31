@@ -30,9 +30,12 @@ export type MediaType =
   | "Commercial";
 
 export type MediaItem = {
-  thumbnail: Pick<Photo, "src" | "alt" | "width" | "height">;
+  id: string;
   title: string;
-  link: string;
+  source: string;
   type: MediaType;
+  url: string;
+  thumbnail: string;
   featured: boolean;
+  order: number;
 };

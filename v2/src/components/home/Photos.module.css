@@ -1,5 +1,6 @@
 .photos {
   padding: 9rem 0 10rem;
+  overflow: hidden;
   background: var(--warm-white);
   color: var(--ink);
 }
