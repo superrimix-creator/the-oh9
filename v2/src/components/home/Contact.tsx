@@ -4,8 +4,8 @@ import { Wordmark } from "@/components/layout/Wordmark";
 import styles from "./Contact.module.css";
 
 const socialLinks = [
-  { label: "INSTAGRAM", href: "https://www.instagram.com/" },
-  { label: "YOUTUBE", href: "https://www.youtube.com/" },
+  { label: "INSTAGRAM", href: "https://www.instagram.com/", external: true },
+  { label: "EMAIL", href: "mailto:contact@theoh9.com", external: false },
 ];
 
 export function Contact() {
@@ -33,7 +33,12 @@ export function Contact() {
           </a>
           <div className={styles.socials}>
             {socialLinks.map((link) => (
-              <a href={link.href} key={link.label} rel="noreferrer" target="_blank">
+              <a
+                href={link.href}
+                key={link.label}
+                rel={link.external ? "noreferrer" : undefined}
+                target={link.external ? "_blank" : undefined}
+              >
                 {link.label}
                 <span aria-hidden="true">↗</span>
               </a>
@@ -49,4 +54,3 @@ export function Contact() {
     </footer>
   );
 }
-
