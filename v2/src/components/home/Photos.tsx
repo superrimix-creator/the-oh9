@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { homepagePhotos } from "@/data/photos";
 import type { Photo } from "@/types/content";
 import { PhotosCarousel } from "./PhotosCarousel";
@@ -27,11 +26,6 @@ export function Photos({ photos = homepagePhotos }: PhotosProps) {
       </header>
 
       <PhotosCarousel photos={visiblePhotos} />
-
-      <Link className={styles.viewAll} href="/photos">
-        VIEW ALL PHOTOS
-        <span aria-hidden="true">↗</span>
-      </Link>
     </section>
   );
 }
