@@ -8,9 +8,10 @@ export const mediaItems: MediaItem[] = [
       width: 1161,
       height: 854,
     },
-    title: "OH HYEONGYU — FIRST DAYS IN ISTANBUL",
+    title: "Beşiktaş Official",
     link: "https://www.youtube.com/watch?v=IGhDGHMPq7s",
-    type: "YOUTUBE",
+    type: "YouTube",
+    featured: true,
   },
   {
     thumbnail: {
@@ -19,9 +20,10 @@ export const mediaItems: MediaItem[] = [
       width: 853,
       height: 1102,
     },
-    title: "BUILT FOR THE NEXT STEP",
+    title: "JTBC Interview",
     link: "https://www.youtube.com/watch?v=Fme-REiY33s",
-    type: "INTERVIEW",
+    type: "Interview",
+    featured: false,
   },
   {
     thumbnail: {
@@ -30,9 +32,10 @@ export const mediaItems: MediaItem[] = [
       width: 1049,
       height: 700,
     },
-    title: "A FORWARD IN CONSTANT MOTION",
+    title: "Training Day",
     link: "https://www.youtube.com/watch?v=7d8vYeoUsqE",
-    type: "ARTICLE",
+    type: "YouTube",
+    featured: false,
   },
   {
     thumbnail: {
@@ -41,9 +44,9 @@ export const mediaItems: MediaItem[] = [
       width: 1397,
       height: 931,
     },
-    title: "BEYOND NINETY MINUTES",
+    title: "National Team",
     link: "https://www.youtube.com/watch?v=dOugMB2gqgk",
-    type: "DOCUMENTARY",
+    type: "TV",
+    featured: false,
   },
 ];
-

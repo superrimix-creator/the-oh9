@@ -22,11 +22,17 @@ export type Photo = {
   publishedAt: string;
 };
 
-export type MediaType = "YOUTUBE" | "INTERVIEW" | "ARTICLE" | "DOCUMENTARY";
+export type MediaType =
+  | "YouTube"
+  | "Interview"
+  | "Article"
+  | "TV"
+  | "Commercial";
 
 export type MediaItem = {
   thumbnail: Pick<Photo, "src" | "alt" | "width" | "height">;
   title: string;
   link: string;
   type: MediaType;
+  featured: boolean;
 };
