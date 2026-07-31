@@ -1,22 +1,32 @@
-export type EditorialImage = {
+export const photoCategories = [
+  "ALL",
+  "CLUB",
+  "NATIONAL TEAM",
+  "LIFESTYLE",
+  "TRAINING",
+] as const;
+
+export type PhotoCategory = (typeof photoCategories)[number];
+
+export type Photo = {
   id: string;
   src: string;
   alt: string;
   width: number;
   height: number;
+  category: Exclude<PhotoCategory, "ALL">;
   club: string;
   competition: string;
   year: string;
-};
-
-export type StoryType = "MATCH" | "VIDEO" | "INTERVIEW" | "ANNOUNCEMENT";
-
-export type Story = {
-  id: string;
-  type: StoryType;
+  featured?: boolean;
   publishedAt: string;
-  title: string;
-  summary: string;
-  image: Pick<EditorialImage, "src" | "alt" | "width" | "height">;
 };
 
+export type MediaType = "YOUTUBE" | "INTERVIEW" | "ARTICLE" | "DOCUMENTARY";
+
+export type MediaItem = {
+  thumbnail: Pick<Photo, "src" | "alt" | "width" | "height">;
+  title: string;
+  link: string;
+  type: MediaType;
+};
