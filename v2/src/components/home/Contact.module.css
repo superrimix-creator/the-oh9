@@ -23,16 +23,16 @@
 }
 
 .email {
-  margin-top: 5rem;
+  margin-bottom: 0;
+  margin-top: 8.125rem;
   color: inherit;
   font-family: var(--font-serif);
   font-size: clamp(2rem, 4.25vw, 4.5rem);
   font-weight: 300;
   letter-spacing: -0.04em;
-  text-decoration: none;
 }
 
-.main > p {
+.description {
   max-width: 32rem;
   margin: 2.25rem 0 0;
   color: #a6a6a6;
@@ -71,7 +71,6 @@
   color: var(--ink);
 }
 
-.email:focus-visible,
 .actions a:focus-visible {
   outline: 1px solid currentColor;
   outline-offset: 0.4rem;
@@ -119,6 +118,10 @@
   .main {
     min-height: 38rem;
   }
+
+  .email {
+    margin-top: 6.5rem;
+  }
 }
 
 @media (max-width: 767px) {
@@ -140,7 +143,7 @@
     font-size: clamp(1.65rem, 8vw, 2.5rem);
   }
 
-  .main > p {
+  .description {
     max-width: 19rem;
     margin-top: 1.75rem;
   }

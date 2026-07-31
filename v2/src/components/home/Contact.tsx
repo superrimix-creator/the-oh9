@@ -13,10 +13,8 @@ export function Contact() {
       <Container>
         <div className={styles.main}>
           <h2 id="contact-title">CONTACT</h2>
-          <a className={styles.email} href="mailto:contact@theoh9.com">
-            contact@theoh9.com
-          </a>
-          <p>
+          <p className={styles.email}>contact@theoh9.com</p>
+          <p className={styles.description}>
             For media inquiries, commercial partnerships and business
             opportunities.
           </p>
