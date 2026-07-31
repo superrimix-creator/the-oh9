@@ -4,7 +4,7 @@ import styles from "./Navigation.module.css";
 const navigation = [
   { label: "ABOUT", href: "#about" },
   { label: "CAREER", href: "#career" },
-  { label: "GALLERY", href: "#gallery" },
+  { label: "EDITORIAL", href: "#gallery" },
   { label: "STORIES", href: "#stories" },
   { label: "CONTACT", href: "#contact" },
 ];
