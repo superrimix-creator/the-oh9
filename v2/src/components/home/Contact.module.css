@@ -1,23 +1,19 @@
 .contact {
-  padding: 9rem 0 2.5rem;
+  padding: 11rem 0 2.5rem;
   background: #09090a;
   color: var(--white);
 }
 
-.label {
-  padding: 0.65rem 0 0 2.5rem;
-}
-
 .main {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--grid-gap);
-  align-items: end;
-  margin: 5rem 0 8rem;
+  display: flex;
+  min-height: 42rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .main h2 {
-  grid-column: 1 / 9;
   margin: 0;
   font-family: var(--font-serif);
   font-size: clamp(5rem, 11vw, 11rem);
@@ -26,55 +22,57 @@
   line-height: 0.78;
 }
 
-.main p {
-  grid-column: 10 / -1;
-  margin: 0;
-  color: #a6a6a6;
-  font-size: 0.9rem;
-  line-height: 1.65;
-}
-
-.links {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--grid-gap);
-  align-items: end;
-  padding: 1.5rem 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-}
-
 .email {
-  grid-column: 1 / 9;
+  margin-top: 5rem;
   color: inherit;
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 4.5vw, 4.8rem);
+  font-size: clamp(2rem, 4.25vw, 4.5rem);
   font-weight: 300;
   letter-spacing: -0.04em;
   text-decoration: none;
 }
 
-.socials {
-  grid-column: 10 / -1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
+.main > p {
+  max-width: 32rem;
+  margin: 2.25rem 0 0;
+  color: #a6a6a6;
+  font-size: 0.9rem;
+  line-height: 1.7;
 }
 
-.socials a {
+.actions {
   display: flex;
+  gap: 0.75rem;
+  margin-top: 3.5rem;
+}
+
+.actions a {
+  display: flex;
+  min-width: 10.5rem;
+  align-items: center;
   justify-content: space-between;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  gap: 2rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.38);
   color: inherit;
   font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.15em;
   text-decoration: none;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease;
+}
+
+.actions a:hover {
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--ink);
 }
 
 .email:focus-visible,
-.socials a:focus-visible {
+.actions a:focus-visible {
   outline: 1px solid currentColor;
   outline-offset: 0.4rem;
 }
@@ -84,6 +82,7 @@
   align-items: end;
   justify-content: space-between;
   padding-top: 5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
 }
 
 .footer p {
@@ -94,8 +93,7 @@
 }
 
 @supports (animation-timeline: view()) {
-  .main,
-  .links {
+  .main {
     animation: contactFade linear both;
     animation-timeline: view();
     animation-range: entry 8% cover 32%;
@@ -115,65 +113,59 @@
 
 @media (max-width: 1199px) {
   .contact {
-    padding-top: 7rem;
+    padding-top: 8rem;
   }
 
-  .label {
-    padding-left: 0;
-  }
-
-  .main h2,
-  .email {
-    grid-column: 1 / 9;
-  }
-
-  .main p,
-  .socials {
-    grid-column: 9 / -1;
+  .main {
+    min-height: 38rem;
   }
 }
 
 @media (max-width: 767px) {
   .contact {
-    padding-top: 5.5rem;
+    padding-top: 6rem;
   }
 
   .main {
-    display: block;
-    margin: 4rem 0 5rem;
+    min-height: 34rem;
   }
 
   .main h2 {
     font-size: clamp(4rem, 20vw, 6.25rem);
   }
 
-  .main p {
-    margin-top: 2.5rem;
-  }
-
-  .links {
-    display: block;
-  }
-
   .email {
-    display: block;
-    padding-bottom: 1.5rem;
+    margin-top: 3.5rem;
     overflow-wrap: anywhere;
-    font-size: clamp(1.8rem, 8.5vw, 2.7rem);
+    font-size: clamp(1.65rem, 8vw, 2.5rem);
   }
 
-  .socials {
-    margin-top: 2rem;
+  .main > p {
+    max-width: 19rem;
+    margin-top: 1.75rem;
+  }
+
+  .actions {
+    width: min(100%, 23rem);
+    flex-direction: column;
+    margin-top: 2.75rem;
+  }
+
+  .actions a {
+    width: 100%;
   }
 
   .footer {
-    padding-top: 4rem;
+    padding-top: 3.5rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .main,
-  .links {
+  .main {
     animation: none;
+  }
+
+  .actions a {
+    transition: none;
   }
 }
