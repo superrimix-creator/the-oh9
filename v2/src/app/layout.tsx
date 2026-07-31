@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { LoadingScreen } from "@/components/layout/LoadingScreen";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -74,6 +75,7 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body>
+        <LoadingScreen />
         <a className="skip-link" href="#main-content">
           본문으로 바로가기
         </a>
