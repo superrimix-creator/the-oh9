@@ -37,5 +37,5 @@ export type MediaItem = {
   url: string;
   thumbnail: string;
   featured: boolean;
-  order: number;
+  publishedAt: string;
 };

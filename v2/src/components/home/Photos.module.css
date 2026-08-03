@@ -48,26 +48,6 @@
   line-height: 1.65;
 }
 
-.viewAll {
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  max-width: calc(100% - (var(--page-gutter) * 2));
-  margin: 6.5rem auto 0;
-  padding: 1.35rem 0;
-  border-top: 1px solid #adada8;
-  border-bottom: 1px solid #adada8;
-  color: inherit;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-decoration: none;
-}
-
-.viewAll span {
-  font-size: 1rem;
-}
-
 @media (max-width: 1199px) {
   .photos {
     padding-top: 7rem;
@@ -107,9 +87,5 @@
   .intro {
     margin-top: 2rem;
     max-width: 25rem;
-  }
-
-  .viewAll {
-    margin-top: 4rem;
   }
 }

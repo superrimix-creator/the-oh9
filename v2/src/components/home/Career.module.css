@@ -41,6 +41,19 @@
   line-height: 0.88;
 }
 
+.careerGroup {
+  margin: 0;
+}
+
+.groupLabel {
+  margin: 0 0 1.5rem;
+  color: #8a8a8c;
+  font-size: 0.63rem;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  line-height: 1;
+}
+
 .timeline {
   position: relative;
   margin: 0;
@@ -112,6 +125,10 @@
   line-height: 0.88;
 }
 
+.international {
+  margin-top: clamp(8rem, 12vw, 12rem);
+}
+
 @supports (animation-timeline: view()) {
   .timeline::before {
     animation: lineReveal linear both;
@@ -152,6 +169,7 @@
   .timeline li {
     grid-template-columns: 2fr 6fr 3fr;
   }
+
 }
 
 @media (max-width: 767px) {
@@ -205,6 +223,14 @@
 
   .current .club {
     font-size: clamp(2.7rem, 13vw, 4rem);
+  }
+
+  .groupLabel {
+    margin-bottom: 1.25rem;
+  }
+
+  .international {
+    margin-top: 6.5rem;
   }
 }
 
