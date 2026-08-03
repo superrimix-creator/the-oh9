@@ -11,7 +11,7 @@ export const mediaItems: MediaItem[] = [
     url: "https://www.youtube.com/watch?v=IGhDGHMPq7s",
     thumbnail: "https://img.youtube.com/vi/IGhDGHMPq7s/maxresdefault.jpg",
     featured: true,
-    order: 1,
+    publishedAt: "2026-08-01",
   },
   {
     id: "media-02",
@@ -21,7 +21,7 @@ export const mediaItems: MediaItem[] = [
     url: "https://www.youtube.com/watch?v=Fme-REiY33s",
     thumbnail: "https://img.youtube.com/vi/Fme-REiY33s/maxresdefault.jpg",
     featured: false,
-    order: 2,
+    publishedAt: "2026-07-20",
   },
   {
     id: "media-03",
@@ -31,23 +31,14 @@ export const mediaItems: MediaItem[] = [
     url: "https://www.youtube.com/watch?v=7d8vYeoUsqE",
     thumbnail: "https://img.youtube.com/vi/7d8vYeoUsqE/maxresdefault.jpg",
     featured: false,
-    order: 3,
-  },
-  {
-    id: "media-04",
-    title: "National Team",
-    source: "THE OH9",
-    type: "YouTube",
-    url: "https://www.youtube.com/watch?v=dOugMB2gqgk",
-    thumbnail: "https://img.youtube.com/vi/dOugMB2gqgk/maxresdefault.jpg",
-    featured: false,
-    order: 4,
+    publishedAt: "2026-07-11"
   },
 ];
 
 export const homeMediaItems = mediaItems
   .toSorted((a, b) => {
     if (a.featured !== b.featured) return a.featured ? -1 : 1;
-    return a.order - b.order;
+
+    return b.publishedAt.localeCompare(a.publishedAt);
   })
   .slice(0, HOME_MEDIA_LIMIT);

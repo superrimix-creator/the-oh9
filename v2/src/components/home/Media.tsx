@@ -1,4 +1,5 @@
 import { homeMediaItems } from "@/data/media";
+import { getHomeMedia } from "@/sanity/lib/media";
 import type { MediaItem } from "@/types/content";
 import { SectionTitle } from "@/components/layout/SectionTitle";
 import { MediaCarousel } from "./MediaCarousel";
@@ -8,18 +9,29 @@ type MediaProps = {
   items?: MediaItem[];
 };
 
-export function Media({ items = homeMediaItems }: MediaProps) {
-  if (!items.length) return null;
+export async function Media({ items }: MediaProps) {
+  const sanityItems = items ?? (await getHomeMedia());
+
+  const visibleItems =
+    sanityItems.length > 0 ? sanityItems : homeMediaItems;
+
+  if (!visibleItems.length) return null;
 
   return (
-    <section className={styles.media} id="media" aria-labelledby="media-title">
+    <section
+      className={styles.media}
+      id="media"
+      aria-labelledby="media-title"
+    >
       <header className={styles.header}>
         <SectionTitle className={styles.label} number="05" muted>
           SELECTED MEDIA
         </SectionTitle>
+
         <h2 id="media-title">MEDIA</h2>
       </header>
-      <MediaCarousel items={items} />
+
+      <MediaCarousel items={visibleItems} />
     </section>
   );
 }
