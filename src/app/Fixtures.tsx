@@ -16,16 +16,16 @@ function Team({name,logo}:{name:string;logo?:string}){
 }
 export default function Fixtures({matches,lang,now}:{matches:Fixture[];lang:number;now:number}){
   if(!matches.length)return null;
-  const future=matches.filter(m=>m.status==='scheduled' && Date.parse(m.kickoff)>=now);
+  const future=matches.filter(m=>m.status==='scheduled' && (!m.kickoff||Date.parse(m.kickoff)>=now));
   const others=matches.filter(m=>!future.includes(m)).reverse();
   const sorted=[...future,...others];
   function card(m:Fixture){
     const ended=m.status==='finished';
-    const past=m.status==='scheduled' && Date.parse(m.kickoff)<now;
+    const past=m.status==='scheduled' && m.kickoff && Date.parse(m.kickoff)<now;
     const score=ended && m.homeScore!=null && m.awayScore!=null;
     return <article key={m.id} className="matchRow">
       <div><small>{[m.competition,m.round].filter(Boolean).join(' · ')}</small>
-        <time dateTime={m.kickoff}>{clock(m.kickoff,'Asia/Seoul')} KST<br/>{clock(m.kickoff,'Europe/Istanbul')} TRT</time>
+        {m.kickoff?<time dateTime={m.kickoff}>{clock(m.kickoff,'Asia/Seoul')} KST<br/>{clock(m.kickoff,'Europe/Istanbul')} TRT</time>:<span>{m.week?['Week ending ','주간 예정 · ','Hafta sonu '][lang]+m.week:['Date TBD','일정 미정','Tarih belirsiz'][lang]}</span>}
       </div>
       <div className="pair"><Team name={m.home} logo={m.homeLogo}/><b>{score?m.homeScore+' : '+m.awayScore:'VS'}</b><Team name={m.away} logo={m.awayLogo}/></div>
       <div><small>{past?['Awaiting result','결과 확인 중','Sonuç bekleniyor'][lang]:states[m.status]?.[lang]}</small>

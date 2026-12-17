@@ -1,5 +1,6 @@
 'use client'
 
+import FixtureImport from './src/sanity/FixtureImport'
 import {visionTool} from '@sanity/vision'
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
@@ -16,6 +17,7 @@ export default defineConfig({
   dataset,
   schema,
 
+  tools: prev=>[...prev,{name:'fixtures-import',title:'일정 등록',component:FixtureImport}],
   plugins: [
     structureTool({structure}),
     visionTool({defaultApiVersion: apiVersion}),

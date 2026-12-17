@@ -1,4 +1,5 @@
 'use client';
+import {totals} from '@/sanity/lib/totals';
 import Fixtures from './Fixtures';
 import type {Fixture} from '@/sanity/lib/matches';
 import type {CareerItem} from '@/sanity/lib/career';
@@ -64,6 +65,7 @@ export default function Platinum({children,career,gallery,matches,now}:{children
    const key=item?.id || marks;
    const records=item?.records?.filter(r=>[r.apps,r.minutes,r.goals,r.assists].every(Number.isFinite)) ?? [];
    const stats=records.map(r=>({name:[r.season,r.scope,r.asOf].filter(Boolean).join(' / '),values:[r.apps,r.minutes,r.goals,r.assists]}));
+   stats.unshift(...totals(matches,marks,lang));
    if(!item && clubStats[marks]) stats.push({name:statLabels[lang][4]+(marks==='besiktas'?' / 2026.12.17':''),values:clubStats[marks]});
    const expanded=openClub===key;
    const id='stats-'+rowIndex;
