@@ -191,7 +191,7 @@ body:has(.oh dialog[open]){overflow:hidden}
 .entry[aria-expanded=true]+.statsReveal{grid-template-rows:1fr}
 .statsPanel{display:grid;grid-template-columns:repeat(4,1fr);padding:16px 0 21px;margin-bottom:16px;background:#14161a;color:#fff;text-align:center}
 .statsPanel small{color:#bcc3cd;margin-top:8px}
-.statsPanel .example{grid-column:1/-1;margin:0 0 14px;font-size:10px;letter-spacing:2px}
+.statsPanel .statScope{grid-column:1/-1;margin:0 0 14px;font-size:10px;letter-spacing:2px}
 .metric{opacity:0;transform:translateY(10px);transition:opacity .25s,transform .3s}
 .metric+.metric{border-left:1px solid #ffffff30}
 .metric strong{font:700 clamp(24px,3vw,46px)/1.2 var(--oh-display),"Pretendard Variable",Arial,sans-serif}
@@ -249,3 +249,21 @@ html:has(main.oh){min-width:0}
  .oh .tools{gap:7px}
  .oh .tools .menuButton{margin-left:6px}
 }
+
+.oh .careerLine .entry{grid-template-columns:21% minmax(0,1fr) auto 32px 24px}
+.toggleStat{display:grid;place-items:center;width:24px;height:24px}
+.toggleStat:before,.toggleStat:after{content:"";grid-area:1/1;width:14px;height:1.5px;background:currentColor}
+.toggleStat:after{transform:rotate(90deg);transition:transform .25s}
+.entry[aria-expanded=true] .toggleStat:after{transform:rotate(0)}
+.oh .statsPanel .metric:nth-child(4) strong{color:white}
+.oh .statsPanel small{line-height:1.4}
+.oh .statsPanel .statScope{letter-spacing:.12em}
+@media(hover:hover){.oh .careerLine button.entry:hover{background:#10111408}}
+@media(max-width:760px){
+ .oh .careerLine .entry{grid-template-columns:minmax(0,1fr) auto 23px 20px;column-gap:7px}
+ .toggleStat{grid-area:1/4/3/5;width:20px}
+ .oh .teamName{word-break:normal;overflow-wrap:break-word}
+ .oh .statsPanel small{letter-spacing:0}
+ .oh .metric strong{font-size:clamp(23px,6.8vw,32px)}
+}
+@media(prefers-reduced-motion:reduce){.toggleStat:after{transition:none}}

@@ -6,6 +6,20 @@ import type { ReactNode } from 'react';
 const bg = (path:string) => ({backgroundImage:'url(/pt-'+path+')'});
 const photos = ['besiktas-celebration','besiktas-portrait','besiktas-match','match-detail','match-moment'];
 const photo = (i:number) => ({backgroundImage:'url(/images/editorial/'+photos[i]+'.jpg)'});
+// Domestic league only. Opta Analyst player 11712, career + current season, 2026-12-17.
+// Besiktas 13/1087/6/1 + 12/340/5/2. Suwon includes both spells.
+const clubStats: Record<string, number[]> = {
+  besiktas: [25,1427,11,3],
+  genk: [56,1720,15,5],
+  celtic: [36,1110,11,0],
+  'sangju gimcheon': [38,1360,7,3],
+  suwon: [49,2593,13,3],
+};
+const statLabels = [
+  ['Apps','Minutes','Goals','Assists','League only'],
+  ['출전','출전 시간(분)','득점','도움','리그 기준'],
+  ['Maç','Dakika','Gol','Asist','Lig maçları']
+];
 const teams = [
  ['2026 —','BEŞIKTAŞ JK','ISTANBUL · TÜRKİYE','besiktas','tr'],
  ['2024 — 2026','KRC GENK','GENK · BELGIUM','genk','be'],
@@ -20,6 +34,7 @@ const labels = [
  ['Oyuncu','Kariyer','Galeri','Medya','İletişim','Keşfet','Tümü','Kulüp','Millî takım','THE OH9, Oh Hyeongyu’yu temsil eden bağımsız menajerlik şirketidir.','Forvet']
 ];
 export default function Platinum({children}:{children:ReactNode}){
+ const [openClub,setOpenClub]=useState<string | null>(null);
  const [lang,setLang]=useState(0), [scene,setScene]=useState(0);
  const [filter,setFilter]=useState(0), [index,setIndex]=useState(0);
  const menu=useRef<HTMLDialogElement>(null), viewer=useRef<HTMLDialogElement>(null);
@@ -39,7 +54,34 @@ export default function Platinum({children}:{children:ReactNode}){
  <a className="explore" href={scene===2?'#press':'#player'}>{t[5]} <Arrow/></a></div>
  <div className="rail"><div className="sceneTabs">{[0,1,2].map(i=><button key={i} aria-pressed={i===scene} onClick={()=>setScene(i)}>0{i+1}</button>)}</div><button aria-label="Previous slide" onClick={()=>setScene((scene+2)%3)}><Arrow back/></button><button aria-label="Next slide" onClick={()=>setScene((scene+1)%3)}><Arrow/></button></div></section>
  <section className="profile pad" id="player"><div className="meta">01　 /　 {t[0]}</div><h2>{t[1]}</h2>
- {teams.map(([year,team,city,marks,flag])=><div key={team} className="careerLine"><div className="entry"><small className="period">{year}</small><span className="teamName">{team}<small>{city}</small></span><span className="badges">{marks.split(' ').map(m=><span key={m} style={bg(m+'.png')}/>)}</span><span className="countryFlag" style={bg(flag+'.png')}/></div></div>)}</section>
+ {teams.map(([year,team,city,marks,flag])=>{
+   const stats=clubStats[marks];
+   const expanded=openClub===marks;
+   const id='stats-'+marks.split(' ')[0];
+   const row=<>
+     <small className="period">{year}</small>
+     <span className="teamName">{team}<small>{city}</small></span>
+     <span className="badges">{marks.split(' ').map(m=><span key={m} style={bg(m+'.png')}/>)}</span>
+     <span className="countryFlag" style={bg(flag+'.png')}/>
+   </>;
+   return <div key={team} className="careerLine">
+     {stats ? <>
+       <button type="button" className="entry" aria-expanded={expanded} aria-controls={id}
+         onClick={()=>setOpenClub(expanded?null:marks)}>
+         {row}<span className="toggleStat" aria-hidden="true"/>
+       </button>
+       <div id={id} className="statsReveal" aria-hidden={!expanded}>
+         <div><div className="statsPanel">
+           <small className="statScope">{statLabels[lang][4]}{marks==='besiktas' && '  /  2026.12.17'}</small>
+           {stats.map((value,i)=><div className="metric" key={i}>
+             <strong>{value.toLocaleString(lang===2?'tr-TR':'en-US')}</strong>
+             <small>{statLabels[lang][i]}</small>
+           </div>)}
+         </div></div>
+       </div>
+     </> : <div className="entry">{row}</div>}
+   </div>
+ })}</section>
  <section className="pad" id="gallery"><div className="meta">02　 /　 THE OH9</div><h2>{t[2]}</h2>
  <div className="tabs">{[0,1,2].map(i=><button key={i} aria-pressed={filter===i} onClick={()=>{setIndex(0);setFilter(i)}}>{t[6+i]}</button>)}</div>
  <div className="grid" id="photos">{visible.map((i,j)=><button key={i} onClick={()=>{setIndex(j);viewer.current?.showModal()}}><span style={photo(i)}/><small>0{i+1} / {i<3?teams[0][1]:teams[5][1]}</small></button>)}</div></section>
