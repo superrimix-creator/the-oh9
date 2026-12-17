@@ -75,6 +75,11 @@ export default function Platinum({children,career,gallery,matches,now,cover}:{ch
    const records=item?.records?.filter(r=>[r.apps,r.minutes,r.goals,r.assists].every(Number.isFinite)) ?? [];
    const stats=records.map(r=>({name:[r.season,r.scope,r.asOf].filter(Boolean).join(' / '),values:[r.apps,r.minutes,r.goals,r.assists]}));
    if(!records.length && clubStats[marks]) stats.push({name:statLabels[lang][4]+' / 2026.12.17',values:clubStats[marks]});
+   // Senior caps and goals through the Qatar friendly, 17 Nov 2026.
+   if(!records.length && (marks==='korea'||item?.national)) stats.push({
+     name:['Senior internationals','A매치 통산','A Milli Takım'][lang]+' / 2026.11.17',
+     values:[36,9]
+   });
    stats.unshift(...totals(matches,marks,lang));
    const expanded=openClub===key;
    const id='stats-'+rowIndex;
@@ -91,11 +96,11 @@ export default function Platinum({children,career,gallery,matches,now,cover}:{ch
          {row}<span className="toggleStat" aria-hidden="true"/>
        </button>
        <div id={id} className="statsReveal" aria-hidden={!expanded}>
-         <div>{stats.map((record,j)=><div className="statsPanel" key={j}>
+         <div>{stats.map((record,j)=><div className="statsPanel" style={record.values.length===2?{gridTemplateColumns:"repeat(2,1fr)"}:undefined} key={j}>
            <small className="statScope">{record.name}</small>
            {record.values.map((value,i)=><div className="metric" key={i}>
              <strong>{value.toLocaleString(lang===2?'tr-TR':'en-US')}</strong>
-             <small>{statLabels[lang][i]}</small>
+             <small>{statLabels[lang][record.values.length===2?i*2:i]}</small>
            </div>)}
          </div>)}</div>
        </div>
