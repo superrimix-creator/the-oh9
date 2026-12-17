@@ -1,3 +1,4 @@
+import ImportTeams from './ImportTeams'
 import {useClient} from 'sanity'
 import {useState} from 'react'
 const fixtures:Array<{_id:string;_type:string;home:string;away:string;teamKey:string;status:string;season:string;competition:string;round:string;kickoff?:string;week?:string;played:boolean;minutes:number;goals:number;assists:number}>=[
@@ -319,6 +320,7 @@ export default function FixtureImport(){
  }catch(e){set(String(e))}
  }
  return <div style={{padding:30,overflow:'auto',height:'100%'}}>
+ <ImportTeams/>
  <h2>2026.12.17 기준 경기 일정</h2>
  <button disabled={msg==='등록 중'} onClick={run}>누락 일정 등록 및 공개 ({fixtures.length}경기 대조)</button>
  <p role="status">{msg}</p>

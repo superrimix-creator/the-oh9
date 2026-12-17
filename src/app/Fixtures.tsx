@@ -12,7 +12,7 @@ function clock(value:string,timeZone:string){
   return get('year')+'.'+get('month')+'.'+get('day')+'  '+get('hour')+':'+get('minute');
 }
 function Team({name,logo}:{name:string;logo?:string}){
-  return <span className="side">{logo && <i style={{backgroundImage:'url("'+logo+'?w=120&fit=max")'}}/>}{name}</span>
+  return <span className="side">{logo && <i aria-hidden="true" style={{backgroundImage:'url("'+logo+(logo.startsWith('/')?'':'?w=120&fit=max')+'")'}}/>}{name}</span>
 }
 export default function Fixtures({matches,lang,now}:{matches:Fixture[];lang:number;now:number}){
   if(!matches.length)return null;

@@ -1,3 +1,4 @@
+import {lookup,type Team} from '../teams'
 import {client} from './client'
 
 export type Fixture = {
@@ -8,9 +9,13 @@ export type Fixture = {
 }
 export async function getMatches():Promise<Fixture[]> {
   try {
-    return await client.fetch<Fixture[]>(`*[_type=="match" && defined(home) && defined(away) && defined(competition)] | order(coalesce(kickoff,week,"9999") asc){
+    const {teams,matches}=await client.fetch<{teams:Team[];matches:Fixture[]}>(`{
+      "teams":*[_type=="team" && defined(name) && defined(logo.asset)]{name,aliases,"logo":logo.asset->url},
+      "matches":*[_type=="match" && defined(home) && defined(away) && defined(competition)] | order(coalesce(kickoff,week,"9999") asc){
       "id":_id,home,away,competition,round,stadium,broadcast,kickoff,week,teamKey,season,played,minutes,goals,assists,status,homeScore,awayScore,
       "homeLogo":homeLogo.asset->url,"awayLogo":awayLogo.asset->url
-    }`,{}, {next:{revalidate:60,tags:['matches']}})
+    }}`,{}, {next:{revalidate:60,tags:['matches']}})
+    const logo=lookup(teams)
+    return matches.map(m=>({...m,homeLogo:m.homeLogo||logo(m.home),awayLogo:m.awayLogo||logo(m.away)}))
   } catch(e) { console.error('Matches unavailable',e); return [] }
 }

@@ -11,9 +11,9 @@ export const matchType = defineType({
     defineField({name:'round',title:'라운드',type:'string'}),
     defineField({name:'kickoff',title:'킥오프',type:'datetime',description:'입력 화면의 시간대를 확인하세요. 홈페이지에는 한국과 튀르키예 시각이 함께 표시됩니다.',validation:r=>r.custom((v,c)=>c.document?.status==='finished'&&!v?'종료 경기 일시가 필요합니다':true)}),
     defineField({name:'home',title:'홈팀',type:'string',validation:r=>r.required()}),
-    defineField({name:'homeLogo',title:'홈팀 로고',type:'image'}),
+    defineField({name:'homeLogo',title:'홈팀 로고 (선택)',description:'비워두면 팀 이름 또는 별칭으로 자동 연결됩니다. 여기에 올린 로고는 이 경기에만 적용됩니다.',type:'image'}),
     defineField({name:'away',title:'원정팀',type:'string',validation:r=>r.required()}),
-    defineField({name:'awayLogo',title:'원정팀 로고',type:'image'}),
+    defineField({name:'awayLogo',title:'원정팀 로고 (선택)',description:'비워두면 팀 이름 또는 별칭으로 자동 연결됩니다. 여기에 올린 로고는 이 경기에만 적용됩니다.',type:'image'}),
     defineField({name:'stadium',title:'경기장',type:'string'}),
     defineField({name:'broadcast',title:'중계사',type:'string'}),
     defineField({name:'status',title:'상태',type:'string',options:{list:[

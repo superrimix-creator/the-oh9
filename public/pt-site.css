@@ -252,3 +252,5 @@ html:has(main.oh){min-width:0}
  .pair .side,.pair .side:first-child{flex-direction:column;text-align:center}
  .matchRow time{font-size:11px}
 }
+
+.pair .side{min-width:0}.pair i{filter:drop-shadow(0 0 1px rgba(255,255,255,.5))}
