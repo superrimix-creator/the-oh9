@@ -1,3 +1,4 @@
+import {teamType} from './team'
 import {matchType} from './match';
 import {type SchemaTypeDefinition} from "sanity";
 
@@ -11,6 +12,7 @@ export const schema: {
   types: [
     photoGalleryType,
     matchType,
+    teamType,
     mediaType,
     careerType,
   ],
