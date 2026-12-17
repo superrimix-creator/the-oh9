@@ -289,3 +289,7 @@ html:has(main.oh){min-width:0}
 }
 
 .pair .side{min-width:0}.pair i{filter:drop-shadow(0 0 1px rgba(255,255,255,.5))}
+
+.oh .scene2 .sceneImage{background-position:50% 38%}
+.oh .overlay[style]{background-position:right center;background-size:auto 100%;background-repeat:no-repeat}
+@media(max-width:760px){.oh .overlay[style]{background-position:center;background-size:cover}}
