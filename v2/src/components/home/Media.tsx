@@ -19,13 +19,13 @@ export async function Media({ items }: MediaProps) {
 
   return (
     <section
-      className={styles.media}
+      className={styles.media + ' pad'}
       id="media"
       aria-labelledby="media-title"
     >
       <header className={styles.header}>
-        <SectionTitle className={styles.label} number="05" muted>
-          SELECTED MEDIA
+        <SectionTitle className={styles.label} number="03" muted>
+          PRESS
         </SectionTitle>
 
         <h2 id="media-title">MEDIA</h2>
