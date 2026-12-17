@@ -35,7 +35,7 @@ export async function getHomepagePhotos(): Promise<Photo[]> {
               photo.publishedAt,
           ),
       )
-      .slice(0, 8)
+
   } catch (error) {
     console.error('Failed to fetch photos from Sanity:', error)
     return []

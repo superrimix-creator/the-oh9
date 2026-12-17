@@ -267,3 +267,23 @@ html:has(main.oh){min-width:0}
  .oh .metric strong{font-size:clamp(23px,6.8vw,32px)}
 }
 @media(prefers-reduced-motion:reduce){.toggleStat:after{transition:none}}
+
+.oh #fixtures{padding:36px var(--edge);background:#101114;border-top:1px solid #fff2}
+.oh #fixtures h2{font-size:clamp(25px,3vw,42px);margin:0 0 18px;text-transform:uppercase}
+.oh .matchRow{display:grid;grid-template-columns:1fr 2fr 1fr;gap:20px;align-items:center;padding:22px 0;border-top:1px solid #ffffff32;overflow-wrap:anywhere;font-size:14px}
+.matchRow time{font-variant-numeric:tabular-nums;line-height:1.65;font-size:13px}
+.matchRow>div:last-child{text-align:right}
+.oh .matchRow small{color:#adb7c1;margin-bottom:6px}
+.matchRow .pair{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;font-size:clamp(15px,1.5vw,24px);font-weight:bold}
+.pair b{white-space:nowrap;color:#bac2cd}
+.pair .side{display:flex;align-items:center;gap:10px}
+.pair .side:first-child{flex-direction:row-reverse;text-align:right}
+.pair i{flex:none;width:36px;height:40px;background:center/contain no-repeat}
+#fixtures summary{cursor:pointer;font-size:13px;padding:12px 0}
+.oh .overlay:has(a[href="#fixtures"]) a{font-size:min(7svh,9vw)}
+@media(max-width:900px){
+ .oh .matchRow{grid-template-columns:1fr 1fr;gap:20px 8px;font-size:12px}
+ .matchRow .pair{grid-column:1/-1;grid-row:1;gap:8px}
+ .pair .side,.pair .side:first-child{flex-direction:column;text-align:center}
+ .matchRow time{font-size:11px}
+}
