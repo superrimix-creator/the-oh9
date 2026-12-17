@@ -3,7 +3,7 @@ import {defineQuery} from 'next-sanity'
 export const homepagePhotosQuery = defineQuery(`
   *[
     _type == "photoGallery" &&
-    defined(photos) &&
+    _id == "7450baa3-b63e-4dc1-af33-b596e3dc06d4" && showOnWebsite == true && defined(photos) &&
     count(photos) > 0
   ]
   | order(_updatedAt desc)[0]
@@ -12,7 +12,7 @@ export const homepagePhotosQuery = defineQuery(`
     "src": image.asset->url,
     "width": image.asset->metadata.dimensions.width,
     "height": image.asset->metadata.dimensions.height,
-    category,
+    "category": select(category=="OTHER"=>"LIFESTYLE",category),
     club,
     competition,
     year,
@@ -39,7 +39,7 @@ export const homeMediaQuery = defineQuery(`
 export const careerQuery = defineQuery(`
   *[
     _type == "career" &&
-    defined(items) &&
+    _id == "b2af9c28-6acc-44c1-b0d4-9fb32b40d16e" && showOnWebsite == true && defined(items) &&
     count(items) > 0
   ]
   | order(_updatedAt desc)[0]
@@ -49,6 +49,7 @@ export const careerQuery = defineQuery(`
     club,
     place,
     current,
-    national
+    teamKey, "logo":logo.asset->url, "flag":flag.asset->url,
+    records[]{season,scope,asOf,apps,minutes,goals,assists}, national
   }
 `)

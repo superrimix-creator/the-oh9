@@ -7,6 +7,8 @@ export const structure: StructureResolver = (S) =>
   S.list()
     .title('THE OH9 CMS')
     .items([
+      S.documentTypeListItem('match').title('Matches · 경기 일정 및 결과'),
+      S.divider(),
       S.listItem()
         .title('Photos')
         .schemaType('photoGallery')

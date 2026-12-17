@@ -7,6 +7,10 @@ export type CareerItem = {
   club: string
   place?: string
   current?: boolean
+  teamKey?:string
+  logo?:string
+  flag?:string
+  records?: {season:string;scope:string;asOf?:string;apps:number;minutes:number;goals:number;assists:number}[]
   national?: boolean
 }
 
