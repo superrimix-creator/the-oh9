@@ -2,10 +2,9 @@
 import {useState,useRef} from 'react';
 import type { ReactNode } from 'react';
 
-const origin = 'https://oh9-platinum.superrimix.chatgpt.site';
-const bg = (path:string) => ({backgroundImage:'url('+origin+'/'+path+')'});
+const bg = (path:string) => ({backgroundImage:'url(/pt-'+path+')'});
 const photos = ['besiktas-celebration','besiktas-portrait','besiktas-match','match-detail','match-moment'];
-const photo = (i:number) => bg('images/editorial/'+photos[i]+'.jpg');
+const photo = (i:number) => bg(photos[i]+'.jpg');
 const teams = [
  ['2026 —','BEŞIKTAŞ JK','ISTANBUL · TÜRKİYE','besiktas','tr'],
  ['2024 — 2026','KRC GENK','GENK · BELGIUM','genk','be'],
@@ -27,7 +26,7 @@ export default function Platinum({children}:{children:ReactNode}){
  const visible=photos.map((_,i)=>i).filter(i=>!filter || (i<3?1:2)===filter);
  const step=(n:number)=>setIndex((index+n+visible.length)%visible.length);
  return <main id="main-content" className="oh" lang={['en','ko','tr'][lang]}>
- <link rel="stylesheet" href={origin+'/site.css'} precedence="platinum" />
+ <link rel="stylesheet" href="/pt-site.css" precedence="platinum" />
  <style>{'.oh .entry{padding:24px 0;border-top:1px solid #0002}.oh .teamName{font-weight:bold}.oh .rail button{padding:10px}.oh .grid button{text-align:left}.oh dialog{margin:auto}.oh h1{overflow-wrap:normal}.oh #photos{display:grid}.oh .sceneImage{background-size:cover}'}</style>
  <section id="top" className={'ohHero scene'+scene}>
  <header><a href="#top" aria-label="THE OH9"><span className="monogram"/></a><div className="tools">
@@ -39,7 +38,7 @@ export default function Platinum({children}:{children:ReactNode}){
  <a className="explore" href={scene===2?'#press':'#player'}>{t[5]} <span>→</span></a></div>
  <div className="rail"><div className="sceneTabs">{[0,1,2].map(i=><button key={i} aria-pressed={i===scene} onClick={()=>setScene(i)}>0{i+1}</button>)}</div><button onClick={()=>setScene((scene+2)%3)}>←</button><button onClick={()=>setScene((scene+1)%3)}>→</button></div></section>
  <section className="profile pad" id="player"><div className="meta">01　 /　 {t[0]}</div><h2>{t[1]}</h2>
- {teams.map(([year,team,city,marks,flag])=><div key={team} className="careerLine"><div className="entry"><small className="period">{year}</small><span className="teamName">{team}<small>{city}</small></span><span className="badges">{marks.split(' ').map(m=><span key={m} style={bg('marks/'+m+'.png')}/>)}</span><span className="countryFlag" style={bg('marks/'+flag+'.png')}/></div></div>)}</section>
+ {teams.map(([year,team,city,marks,flag])=><div key={team} className="careerLine"><div className="entry"><small className="period">{year}</small><span className="teamName">{team}<small>{city}</small></span><span className="badges">{marks.split(' ').map(m=><span key={m} style={bg(m+'.png')}/>)}</span><span className="countryFlag" style={bg(flag+'.png')}/></div></div>)}</section>
  <section className="pad" id="gallery"><div className="meta">02　 /　 THE OH9</div><h2>{t[2]}</h2>
  <div className="tabs">{[0,1,2].map(i=><button key={i} aria-pressed={filter===i} onClick={()=>{setIndex(0);setFilter(i)}}>{t[6+i]}</button>)}</div>
  <div className="grid" id="photos">{visible.map((i,j)=><button key={i} onClick={()=>{setIndex(j);viewer.current?.showModal()}}><span style={photo(i)}/><small>0{i+1} / {i<3?teams[0][1]:teams[5][1]}</small></button>)}</div></section>
