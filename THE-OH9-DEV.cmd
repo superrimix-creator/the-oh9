@@ -1,6 +1,6 @@
 @echo off
 title THE OH9 Development Server
-cd /d "%~dp0v2"
+cd /d "%~dp0"
 
 where npm >nul 2>nul
 if errorlevel 1 (
