@@ -14,8 +14,8 @@ export const photoGalleryType = defineType({
   type: 'document',
 
   fields: [
-    defineField({name:'showOnWebsite',type:'boolean',title:'홈페이지에 적용',initialValue:false,
-      description:'켜고 발행하면 아래 목록이 홈페이지 기본 목록을 대체합니다. 모든 항목과 순서를 확인하세요. 끄면 기본 목록으로 돌아갑니다.'}),
+    defineField({name:'showOnWebsite',type:'boolean',title:'홈페이지에 적용',initialValue:true,
+      description:'미설정 시 공개됩니다. 끄고 발행하면 갤러리의 사진이 모두 숨겨집니다.'}),
     defineField({
       name: 'title',
       title: '관리용 제목',

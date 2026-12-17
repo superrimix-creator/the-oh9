@@ -6,11 +6,11 @@ export const careerType = defineType({
   type: "document",
 
   fields: [
-    defineField({name:'showOnWebsite',type:'boolean',title:'홈페이지에 적용',initialValue:false,
-      description:'켜고 발행하면 아래 목록이 홈페이지 기본 목록을 대체합니다. 모든 항목과 순서를 확인하세요. 끄면 기본 목록으로 돌아갑니다.'}),
+    defineField({name:'showOnWebsite',type:'boolean',title:'홈페이지에 적용',initialValue:true,
+      description:'미설정 시 공개됩니다. 팀을 열어 출전 경기·시간·골·도움을 입력하고 발행하세요. 끄면 기본 이력만 표시됩니다.'}),
     defineField({
       name: "items",
-      title: "Career",
+      title: "팀별 경력 및 경기 기록",
       type: "array",
 
       of: [
@@ -25,8 +25,8 @@ export const careerType = defineType({
             ]}}),
             defineField({name:'logo',title:'팀 로고 직접 등록',type:'image'}),
             defineField({name:'flag',title:'국기 직접 등록',type:'image'}),
-            defineField({name:'records',title:'시즌별 기록 · 국가대표 포함',type:'array',
-              description:'시즌과 대회 범위를 적어주세요. 드래그한 순서대로 표시됩니다.',
+            defineField({name:'records',title:'경기 수 · 출전 시간 · 골 · 도움',type:'array',
+              description:'시즌 또는 통산과 대회 범위를 입력하세요. 경기별 자동 합계와 별도로 표시됩니다. 드래그한 순서대로 표시됩니다.',
               of:[defineArrayMember({type:'object',name:'seasonStats',fields:[
                 defineField({name:'season',title:'시즌 또는 통산',type:'string',validation:r=>r.required()}),
                 defineField({name:'scope',title:'집계 범위 (리그, 전체 대회, A매치 등)',type:'string',validation:r=>r.required()}),

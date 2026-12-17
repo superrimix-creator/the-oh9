@@ -1,3 +1,4 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
 :root {
   --ink: #0f0f10;
   --white: #ffffff;
@@ -5,8 +6,8 @@
   --gray: #767676;
   --page-gutter: clamp(2rem, 6.65vw, 6rem);
   --grid-gap: clamp(1rem, 1.7vw, 1.5rem);
-  --font-serif: Georgia, "Times New Roman", Times, serif;
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-serif: var(--oh-display), "Pretendard Variable", Arial, sans-serif;
+  --font-sans: Arial, "Pretendard Variable", sans-serif;
 }
 
 * {

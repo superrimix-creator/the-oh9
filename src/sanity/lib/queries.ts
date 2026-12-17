@@ -3,7 +3,7 @@ import {defineQuery} from 'next-sanity'
 export const homepagePhotosQuery = defineQuery(`
   *[
     _type == "photoGallery" &&
-    _id == "7450baa3-b63e-4dc1-af33-b596e3dc06d4" && showOnWebsite == true && defined(photos) &&
+    _id == "7450baa3-b63e-4dc1-af33-b596e3dc06d4" && coalesce(showOnWebsite,true) == true && defined(photos) &&
     count(photos) > 0
   ]
   | order(_updatedAt desc)[0]
@@ -39,7 +39,7 @@ export const homeMediaQuery = defineQuery(`
 export const careerQuery = defineQuery(`
   *[
     _type == "career" &&
-    _id == "b2af9c28-6acc-44c1-b0d4-9fb32b40d16e" && showOnWebsite == true && defined(items) &&
+    _id == "b2af9c28-6acc-44c1-b0d4-9fb32b40d16e" && coalesce(showOnWebsite,true) == true && defined(items) &&
     count(items) > 0
   ]
   | order(_updatedAt desc)[0]

@@ -10,7 +10,7 @@ export async function getHomepagePhotos(): Promise<Photo[]> {
       {},
       {
         next: {
-          revalidate: 300,
+          revalidate: 60,
           tags: ['photos'],
         },
       },
@@ -27,12 +27,7 @@ export async function getHomepagePhotos(): Promise<Photo[]> {
             photo.id &&
               photo.src &&
               photo.width &&
-              photo.height &&
-              photo.category &&
-              photo.club &&
-              photo.competition &&
-              photo.year &&
-              photo.publishedAt,
+              photo.height,
           ),
       )
 

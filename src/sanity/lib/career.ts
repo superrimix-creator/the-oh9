@@ -21,7 +21,7 @@ export async function getCareer(): Promise<CareerItem[]> {
       {},
       {
         next: {
-          revalidate: 300,
+          revalidate: 60,
           tags: ['career'],
         },
       },

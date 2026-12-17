@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
-import { Wordmark } from "./Wordmark";
+import Image from "next/image";
 import styles from "./LoadingScreen.module.css";
 
 declare global {
@@ -18,7 +18,7 @@ type LoadingScreenProps = {
   exitDuration?: number;
 };
 
-const DEFAULT_STORAGE_KEY = "theoh9:intro-seen";
+const DEFAULT_STORAGE_KEY = "theoh9:intro-crest-v1";
 
 export function LoadingScreen({
   enabled = true,
@@ -96,7 +96,7 @@ export function LoadingScreen({
         aria-hidden="true"
       >
         <div className={styles.logo}>
-          <Wordmark light />
+          <Image src="/pt-logo.webp" alt="THE OH9" width={240} height={240} priority unoptimized style={{display:"block",filter:"invert(1)",width:"min(58vw,240px)",height:"auto"}} />
         </div>
       </div>
     </>

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import {
-  useCallback,
+  useEffect,
   useRef,
   useState,
   type KeyboardEvent,
@@ -12,7 +12,7 @@ import {
 
 import type { MediaItem } from "@/types/content";
 
-import styles from "./MediaCarousel.module.css";
+import Arrow from "@/app/Arrow";
 
 const thumbnailFallback = (url: string) =>
   url.replace("maxresdefault.jpg", "hqdefault.jpg");
@@ -30,7 +30,7 @@ function MediaThumbnail({
 
   return (
     <Image
-      src={src}
+      src={src} draggable={false}
       alt={`${item.title} 썸네일`}
       width={1280}
       height={720}
@@ -43,7 +43,7 @@ function MediaThumbnail({
           setSrc(fallback);
         }
       }}
-      sizes="(max-width: 767px) 86vw, (max-width: 1199px) 50vw, 33vw"
+      sizes="(max-width: 767px) 86vw, (max-width: 1199px) 54vw, 50vw"
     />
   );
 }
@@ -57,68 +57,39 @@ export function MediaCarousel({ items }: { items: MediaItem[] }) {
   const dragging = useRef(false);
   const didDrag = useRef(false);
 
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [edges, setEdges] = useState({start:true, end:items.length < 2});
 
-  const scrollToIndex = useCallback(
-    (index: number) => {
-      const track = trackRef.current;
+  function sync(track: HTMLDivElement) {
+    setEdges({start:track.scrollLeft < 2, end:track.scrollLeft + track.clientWidth >= track.scrollWidth - 2});
+  }
 
-      if (!track || !items.length) {
-        return;
-      }
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const observer = new ResizeObserver(() => sync(track));
+    observer.observe(track);
+    sync(track);
+    return () => observer.disconnect();
+  }, [items.length]);
 
-      const nextIndex = Math.max(
-        0,
-        Math.min(index, items.length - 1),
-      );
+  function move(direction:number) {
+    const track=trackRef.current;
+    if (!track) return;
+    const [first,second]=Array.from(track.children) as HTMLElement[];
+    if (!second) return;
+    track.scrollBy({left: direction*(second.offsetLeft-first.offsetLeft),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+  }
 
-      const card = track.children[nextIndex] as HTMLElement | undefined;
-
-      if (!card) {
-        return;
-      }
-
-      track.scrollTo({
-        left: card.offsetLeft - track.offsetLeft,
-        behavior: "smooth",
-      });
-
-      setActiveIndex(nextIndex);
-    },
-    [items.length],
-  );
-
-  const handleScroll = (event: UIEvent<HTMLDivElement>) => {
-    const track = event.currentTarget;
-    const cards = Array.from(track.children) as HTMLElement[];
-
-    if (!cards.length) {
-      return;
-    }
-
-    const target = track.scrollLeft + track.clientWidth / 2;
-
-    let closest = 0;
-    let distance = Number.POSITIVE_INFINITY;
-
-    cards.forEach((card, index) => {
-      const center = card.offsetLeft + card.offsetWidth / 2;
-      const nextDistance = Math.abs(center - target);
-
-      if (nextDistance < distance) {
-        closest = index;
-        distance = nextDistance;
-      }
-    });
-
-    setActiveIndex(closest);
-  };
+  function handleScroll(event:UIEvent<HTMLDivElement>) { sync(event.currentTarget); }
 
   const handlePointerDown = (
     event: PointerEvent<HTMLDivElement>,
   ) => {
     const track = event.currentTarget;
 
+    didDrag.current = false;
+    if (event.pointerType !== "mouse") return;
     pointerStart.current = {
       x: event.clientX,
       scrollLeft: track.scrollLeft,
@@ -154,21 +125,28 @@ export function MediaCarousel({ items }: { items: MediaItem[] }) {
   ) => {
     if (event.key === "ArrowLeft") {
       event.preventDefault();
-      scrollToIndex(activeIndex - 1);
+      move(-1);
     }
 
     if (event.key === "ArrowRight") {
       event.preventDefault();
-      scrollToIndex(activeIndex + 1);
+      move(1);
     }
   };
 
   return (
-    <div className={styles.carousel}>
+    <>
+      <div className="mediaTop">
+        <h2 id="media-title">Media</h2>
+        {items.length > 1 && <div className="mediaArrows">
+          <button type="button" aria-label="이전 미디어 보기" disabled={edges.start} onClick={()=>move(-1)}><Arrow back/></button>
+          <button type="button" aria-label="다음 미디어 보기" disabled={edges.end} onClick={()=>move(1)}><Arrow/></button>
+        </div>}
+      </div>
       <div
         aria-label="미디어 콘텐츠 캐러셀"
         aria-roledescription="carousel"
-        className={styles.track}
+        className="mediaGrid"
         onClickCapture={(event) => {
           if (didDrag.current) {
             event.preventDefault();
@@ -189,67 +167,31 @@ export function MediaCarousel({ items }: { items: MediaItem[] }) {
       >
         {items.map((item, index) => (
           <a
-            className={styles.card}
+            className="mediaCard" draggable={false}
             href={item.url}
             key={item.id}
             rel="noopener noreferrer"
             target="_blank"
           >
-            <div className={styles.thumbnail}>
+            <div className="cover">
               <MediaThumbnail
                 item={item}
                 priority={index === 0}
               />
 
-              <span
-                className={styles.play}
-                aria-hidden="true"
-              >
-                ▶
+              <span aria-hidden="true">
+                {item.type === "YouTube" || item.type === "TV" ?
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M4 1.5v13L15 8Z"/></svg> : <Arrow/>}
               </span>
             </div>
-
-            <div className={styles.copy}>
-              <p>
-                {item.source} <span>/</span> {item.type}
-              </p>
-
-              <div>
-                <h3>{item.title}</h3>
-                <span aria-hidden="true">↗</span>
-              </div>
+            <div className="caption">
+              <small>{item.source}</small>
+              <strong>{item.title}</strong>
+              <small>{item.type}{item.publishedAt && <>　/　<time dateTime={item.publishedAt}>{item.publishedAt.slice(0,10).replaceAll("-",".")}</time></>}</small>
             </div>
           </a>
         ))}
       </div>
-
-      <div className={styles.controls}>
-        <div>
-          <button
-            aria-label="이전 미디어 보기"
-            disabled={activeIndex === 0}
-            onClick={() => scrollToIndex(activeIndex - 1)}
-            type="button"
-          >
-            ←
-          </button>
-
-          <button
-            aria-label="다음 미디어 보기"
-            disabled={activeIndex === items.length - 1}
-            onClick={() => scrollToIndex(activeIndex + 1)}
-            type="button"
-          >
-            →
-          </button>
-        </div>
-
-        <p aria-live="polite">
-          {String(activeIndex + 1).padStart(2, "0")}
-          <span>/</span>
-          {String(items.length).padStart(2, "0")}
-        </p>
-      </div>
-    </div>
+    </>
   );
 }
