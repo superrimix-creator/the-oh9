@@ -1,6 +1,6 @@
 import {useClient} from 'sanity'
 import {useState} from 'react'
-const fixtures=[
+const fixtures:Array<{_id:string;_type:string;home:string;away:string;teamKey:string;status:string;season:string;competition:string;round:string;kickoff?:string;week?:string;played:boolean;minutes:number;goals:number;assists:number}>=[
   {
     "_id": "oh9-2627-sl16",
     "_type": "match",
