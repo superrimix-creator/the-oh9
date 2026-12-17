@@ -213,5 +213,5 @@ body:has(.oh dialog[open]){overflow:hidden}
 .oh[lang=ko] .scene1 h1{line-height:1.14}
 .oh[lang=tr] .scene1 h1{text-transform:none}
 .careerFilm{display:block;width:100%;max-height:85svh;aspect-ratio:16/9;background:#0c0e11;object-fit:contain}
-
-
+html:has(main.oh){min-width:0}
+@media(max-width:350px){.oh .tools{gap:6px}.oh .menuButton{margin-left:3px}.oh .pad h2{font-size:12vw}.oh .rail{gap:6px}.oh .tabs{gap:10px}}
