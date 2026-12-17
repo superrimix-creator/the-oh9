@@ -1,4 +1,5 @@
 'use client';
+import Arrow from './Arrow';
 import {useState,useRef} from 'react';
 import type { ReactNode } from 'react';
 
@@ -27,7 +28,7 @@ export default function Platinum({children}:{children:ReactNode}){
  const step=(n:number)=>setIndex((index+n+visible.length)%visible.length);
  return <main id="main-content" className="oh" lang={['en','ko','tr'][lang]}>
  <link rel="stylesheet" href="/pt-site.css" precedence="platinum" />
- <style>{'.oh .entry{padding:24px 0;border-top:1px solid #0002}.oh .teamName{font-weight:bold}.oh .rail button{padding:10px}.oh .grid button{text-align:left}.oh dialog{margin:auto}.oh h1{overflow-wrap:normal}.oh #photos{display:grid}.oh .sceneImage{background-size:cover}'}</style>
+
  <section id="top" className={'ohHero scene'+scene}>
  <header><a href="#top" aria-label="THE OH9"><span className="monogram"/></a><div className="tools">
  {['EN','KR','TR'].map((s,i)=><button key={s} aria-pressed={lang===i} onClick={()=>setLang(i)}>{s}</button>)}
@@ -35,8 +36,8 @@ export default function Platinum({children}:{children:ReactNode}){
  <div className="canvas" key={scene}>{scene===0?<><div className="nine">9</div><div className="cut" role="img" aria-label="Oh Hyeongyu"/></>:<div className="sceneImage" style={photo(scene===1?0:2)}/>}</div>
  <div className="headline"><div className="meta">{scene===2?'THE OH9　 /　 PRESS':'Beşiktaş JK　 /　 '+t[10]}</div>
  <h1>{scene===0?<>OH<br/>HYEONGYU</>:scene===1?(lang?t[1]:<>CLUB<br/>CAREER</>):t[3]}</h1>
- <a className="explore" href={scene===2?'#press':'#player'}>{t[5]} <span>→</span></a></div>
- <div className="rail"><div className="sceneTabs">{[0,1,2].map(i=><button key={i} aria-pressed={i===scene} onClick={()=>setScene(i)}>0{i+1}</button>)}</div><button onClick={()=>setScene((scene+2)%3)}>←</button><button onClick={()=>setScene((scene+1)%3)}>→</button></div></section>
+ <a className="explore" href={scene===2?'#press':'#player'}>{t[5]} <Arrow/></a></div>
+ <div className="rail"><div className="sceneTabs">{[0,1,2].map(i=><button key={i} aria-pressed={i===scene} onClick={()=>setScene(i)}>0{i+1}</button>)}</div><button aria-label="Previous slide" onClick={()=>setScene((scene+2)%3)}><Arrow back/></button><button aria-label="Next slide" onClick={()=>setScene((scene+1)%3)}><Arrow/></button></div></section>
  <section className="profile pad" id="player"><div className="meta">01　 /　 {t[0]}</div><h2>{t[1]}</h2>
  {teams.map(([year,team,city,marks,flag])=><div key={team} className="careerLine"><div className="entry"><small className="period">{year}</small><span className="teamName">{team}<small>{city}</small></span><span className="badges">{marks.split(' ').map(m=><span key={m} style={bg(m+'.png')}/>)}</span><span className="countryFlag" style={bg(flag+'.png')}/></div></div>)}</section>
  <section className="pad" id="gallery"><div className="meta">02　 /　 THE OH9</div><h2>{t[2]}</h2>
@@ -45,6 +46,6 @@ export default function Platinum({children}:{children:ReactNode}){
  <div id="press">{children}</div>
  <footer className="pad" id="agency"><div className="meta">04　 /　 SEOUL · ISTANBUL</div><h2>THE OH9</h2><p>{t[9]}</p><div id="contact"><div className="meta">{t[4]}</div><a href="mailto:contact@theoh9.com">contact@theoh9.com ↗</a><div className="socialLinks"><a href="https://www.instagram.com/oh.hyeongyu/" aria-label="Instagram"><span className="igGlyph"/></a><a href="https://www.tiktok.com/@ohhyeongyu09" aria-label="TikTok"><span className="ttGlyph"/></a></div></div><div className="end"><small>© THE OH9</small><a href="#top">↑ TOP</a></div></footer>
  <dialog className="overlay" ref={menu}><button className="exit" onClick={()=>menu.current?.close()}>CLOSE ×</button><nav>{['player','gallery','press','agency','contact'].map((s,i)=><a key={s} href={'#'+s} onClick={()=>menu.current?.close()}><small>0{i+1}</small>{[t[0],t[2],t[3],'THE OH9',t[4]][i]}</a>)}</nav></dialog>
- <dialog className="viewer" ref={viewer} onKeyDown={e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}}><button className="exit" onClick={()=>viewer.current?.close()}>CLOSE ×</button><div className="fullPic" style={photo(visible[index])}/><div className="pager"><button onClick={()=>step(-1)}>←</button>{index+1} / {visible.length}<button onClick={()=>step(1)}>→</button></div></dialog>
+ <dialog className="viewer" ref={viewer} onKeyDown={e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}}><button className="exit" onClick={()=>viewer.current?.close()}>CLOSE ×</button><div className="fullPic" style={photo(visible[index])}/><div className="pager"><button aria-label="Previous photo" onClick={()=>step(-1)}><Arrow back/></button>{index+1} / {visible.length}<button aria-label="Next photo" onClick={()=>step(1)}><Arrow/></button></div></dialog>
  </main>;
 }

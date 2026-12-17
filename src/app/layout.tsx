@@ -1,3 +1,4 @@
+import { Barlow_Condensed } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 import { LoadingScreen } from "@/components/layout/LoadingScreen";
 import "./globals.css";
@@ -67,13 +68,15 @@ const structuredData = {
     "Independent management brand dedicated to professional footballer Oh Hyeongyu.",
 };
 
+const display = Barlow_Condensed({weight: "700", subsets:["latin","latin-ext"], variable:"--oh-display", display:"swap"});
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" suppressHydrationWarning>
+    <html className={display.variable} lang="ko" suppressHydrationWarning>
       <body>
         <LoadingScreen />
         <a className="skip-link" href="#main-content">
