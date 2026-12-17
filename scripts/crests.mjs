@@ -9,11 +9,13 @@ async function get(url){
 }
 async function national(i){
  const html=await (await get('https://en.wikipedia.org/wiki/'+countries[i])).text()
- const img=html.split(/<table[^>]*class="infobox[^"]*"/i)[1]?.match(/<img[^>]*src="(?:https:)?(\/\/upload.wikimedia.org\/[^"]+)"/i)?.[1]
+ const urls=Array.from(html.matchAll(/<img[^>]*?src="(?:https:)?(\/\/[^"]+)"/gi),m=>m[1])
+ console.log('candidates',i,urls.slice(0,7).join(' ').slice(0,1050))
+ const img=urls.find(u=>/korea|KFA|yemen|YFA|Vietnam|VFF|UAE|Emirates|football/i.test(u)&&!(/flag_|kit_|icon|commons-logo/i.test(u))&&/^\/\/(upload|thumb)\.wikimedia\.org\//.test(u))
  console.log('crest source',i,img)
  if(!img||!/korea|KFA|yemen|YFA|Vietnam|VFF|UAE|Emirates|football/i.test(img)||/Flag_of/i.test(img))throw Error('no crest')
- const src='https:'+img.replace('/thumb/','/').replace(/\/[^/]+px-[^/]+$/,'')
- return sharp(Buffer.from(await (await get(src)).arrayBuffer())).resize(220,220,{fit:'inside'}).png().toBuffer()
+ const src='https:'+img.replace('thumb.wikimedia','upload.wikimedia').replace('/thumb/','/').replace(/\/[^/]+px-[^/]+$/,'')
+ return sharp(Buffer.from(await (await get(src).catch(()=>get('https:'+img))).arrayBuffer())).resize(220,220,{fit:'inside'}).png().toBuffer()
 }
 await fs.mkdir('public/crests',{recursive:true})
 for(let i=0;i<ids.length;i+=4)await Promise.all(ids.slice(i,i+4).map(async id=>{
